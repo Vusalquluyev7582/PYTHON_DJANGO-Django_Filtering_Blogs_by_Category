@@ -1,0 +1,197 @@
+
+<!--& 16) Partial Templates ilə işləmək. -->
+
+<!-- {% load static %}
+
+<div class="card mb-3">
+    <div class="row">
+        <div class="col-md-3">
+            <img src="{% static 'images/all.jpeg' %}" alt="all_web_programer" class="img-fluid">
+        </div>
+        <div class="col-md-9">
+            <div class="card-body">
+                <h5 class="card-title">Tam Veb Proqramlaşdırma Kursu</h5>
+                <p class="card-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsam, saepe.</p>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+
+
+
+<!--& 18) Page Links -->
+
+<!-- {% load static %}
+
+<div class="card mb-3">
+    <div class="row">
+        <div class="col-md-3">
+            <img src="{% static 'images/all.jpeg' %}" alt="all_web_programer" class="img-fluid">
+        </div>
+        <div class="col-md-9">
+            <div class="card-body">
+                <a href="{% url 'blog details' 1 %}">
+                Tam Veb Proqramlaşdırma Kursu
+                </a>
+                <p class="card-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsam, saepe.</p>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+
+<!--! 19) Dinamik Məlumatla Çalışma. # Bunu edəndə " & 18) " burda yazdığımız hamısını deaktiv edirik. -->
+
+
+
+
+<!--& 19) Dinamik Məlumatla Çalışma. -->
+
+<!-- {% load static %}
+
+<div class="card mb-3">
+    <div class="row">
+        <div class="col-md-3">
+            <img src="{% static blog.image %}" alt="{{ blog.title}} " class="img-fluid">
+        </div>
+        <div class="col-md-9">
+            <div class="card-body">
+                <a href="{% url 'blog details' blog.id %}">
+                {{ blog.title }}
+                </a>
+                <p class="card-text">{{ blog.description }}</p>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+
+<!--! & 24) Qeyd Siyahılama. # Bunu edəndə " & 19) " burda yazdığımız hamısını deaktiv edirik. -->
+
+
+
+
+<!--& 24) Qeyd Siyahılama -->
+
+<!-- {% load static %}
+
+<div class="card mb-3">
+    <div class="row">
+        <div class="col-md-3">
+            <img src="/static/images/{{ blog.image }}" alt="{{ blog.title }}" class="img-fluid">
+        </div>
+        <div class="col-md-9">
+            <div class="card-body">
+                <a href="{% url 'blog details' blog.id %}">
+                {{ blog.title }}
+                </a>
+                <p class="card-text">{{ blog.description }}</p>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+
+<!--! & 32) Slug ilə Blog Detalının Alınması. # Bunu edəndə " & 24) " burda yazdığımız hamısını deaktiv edirik. -->
+
+
+
+
+<!--& 32) Slug ilə Blog Detalının Alınması. -->
+
+<!-- {% load static %}
+
+<div class="card mb-3">
+    <div class="row">
+        <div class="col-md-3">
+            <img src="/static/images/{{ blog.image }}" alt="{{ blog.title }}" class="img-fluid">
+        </div>
+        <div class="col-md-9">
+            <div class="card-body">
+                <a href="{% url 'blog details' blog.slug %}">
+                {{ blog.title }}
+                </a>
+                <p class="card-text">{{ blog.description }}</p>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+
+<!--! & 33) İmage Uploads. # Bunu edəndə " & 32) " burda yazdığımız hamısını deaktiv edirik. -->
+
+
+
+
+<!--& 33) İmage Uploads. -->
+
+<!-- {% load static %}
+
+<div class="card mb-3">
+    <div class="row">
+        <div class="col-md-3">
+            <img src="{{ blog.image.url }}" alt="{{ blog.title }}" class="img-fluid">
+        </div>
+        <div class="col-md-9">
+            <div class="card-body">
+                <a href="{% url 'blog details' blog.slug %}">
+                {{ blog.title }}
+                </a>
+                <p class="card-text">{{ blog.description }}</p>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+
+<!--! & 34) Html Editor. # Bunu edəndə " & 33) " burda yazdığımız hamısını deaktiv edirik. -->
+
+
+
+
+<!--& 34) Html Editor. -->
+
+<!-- {% load static %}
+
+<div class="card mb-3">
+    <div class="row">
+        <div class="col-md-3">
+            <img src="{{ blog.image.url }}" alt="{{ blog.title }}" class="img-fluid">
+        </div>
+        <div class="col-md-9">
+            <div class="card-body">
+                <a href="{% url 'blog details' blog.slug %}">
+                {{ blog.title }}
+                </a>
+                <p class="card-text">{{blog.description|striptags}}</p>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+
+<!--! & 37) Kateqoriyaya Görə Blog Filtrləmə. # Bunu edəndə " & 34) " burda yazdığımız hamısını deaktiv edirik. -->
+
+
+
+
+<!--& 37) Kateqoriyaya Görə Blog Filtrləmə. -->
+
+{% load static %}
+
+<div class="card mb-3">
+    <div class="row">
+        <div class="col-md-3">
+            <img src="{{ blog.image.url }}" alt="{{ blog.title }}" class="img-fluid">
+        </div>
+        <div class="col-md-9">
+            <div class="card-body">
+                <a href="{% url 'blog details' blog.slug %}">
+                {{ blog.title }}
+                </a>
+                <p class="card-text">{{blog.description|safe}}</p>
+            </div>
+        </div>
+    </div>
+</div>

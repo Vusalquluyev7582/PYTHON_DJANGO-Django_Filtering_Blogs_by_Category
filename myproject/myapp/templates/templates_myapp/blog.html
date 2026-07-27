@@ -1,0 +1,112 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+</head>
+
+<body>
+
+<!--& 8) Ancaq burada önəmli olan odur ki, "index.html" fərqli bir tətbiqin (app) daxilində də ola bilər və "settings.py"dakı "'APP_DIRS': True," ayarına görə, biz sistemə bütün tətbiqlərin daxilindəki templates qovluqlarını axtarmağı əmr etmiş oluruq. Buna görə də, məsələn, "B" tətbiqinin daxilində də "index.html" səhifəsi olmuş olsaydı, bu halda bizim əsas tətbiqimizdən önə daxil olub həmin tətbiqin "index.html" səhifəsini qarşımıza çıxara bilərdi. Bunun fərqini qoymaq (və qarışıqlığın qarşısını almaq) üçün isə "templates" qovluğunun daxilinə keçib, aidiyyatı tətbiqin adını da qovluq olaraq əlavə edək. Yəni "myapp" adlı qovluğun içərisində "templates" adlı bir qovluq var idi. Bu qovluğun içərisində isə "index.html" adlı bir fayl var idi. İndi isə "templates" adlı qovluğun içərisində "templates_myapp" adlı bir qovluq yaradırıq və "index.html" adlı faylı bu yeni yaradılan "myapp" adlı qovluğun içərisinə köçürürük. Yəni belə olacaqdır: "myproject/myapp/templates/templates_myapp/index.html". Həmçinin həmin "templates_myapp" adlı qovluğun içərisində "blogs.html" və "blog-details.html" adlı bir fayl yaradırıq. -->
+
+<!-- <h1>Blogs</h1> -->
+
+<!--? 1) " <h1>Blogs</h1> " - Burda neylədik? "index.html" adlı faylın içərisində şablonu doldurduqdan sonra yuxarıdakı kodu yazdıq. Bu kod, HTML-də başlıq səviyyəsi 1 olan bir elementdir və içərisində "Blogs" yazısı var. Bu, veb səhifənin başlığını göstərmək üçün istifadə olunur. -->
+
+
+
+
+<!-- & 9) Öncə yaratdığımız ana qovluq olan "myproject" adlı qovluğun içərisində "templates" adlı bir qovluq yaratmalıyıq. -->
+
+{% extends "base.html" %}
+
+{% load static %} <!-- 13-də bu əlavə olundu -->
+
+{% block title %} Blogs {% endblock %}
+
+
+<!--! 17) Bu dəfə hər səhifəyə özəl olsun. Yəni biraz daha dinamik hala gətirək. # Bunu edəndə burda "h1 " burda deaktiv etdik və "% block content %" bunu və "% endblock %" bunu sildik. -->
+
+
+
+
+<!--& 13) Hər bir səhifənin özünə bir "css" faylı əlavə edək. -->
+
+{% block css_files %}
+
+<link rel="stylesheet" href="{% static 'files/css/style.css' %}">
+
+{% endblock %}
+
+
+
+
+<!--& 17) Bu dəfə hər səhifəyə özəl olsun. Yəni biraz daha dinamik hala gətirək. -->
+
+{% block content %}
+
+<div class="container mt-3">
+    <div class="row">
+        <div class="col-3">
+
+            {% include 'partials/_categories.html' %}
+
+        </div>
+
+        <div class="col-9">
+            <h1>Blogs</h1>
+            <hr>
+
+
+            <!--! 18) Page Links # Bunu edəndə " & 17) " burda yazdığımız "% include 'templates_myapp/partials/_blog.html' %" bunların hamısını deaktiv etdik -->
+
+
+
+
+            <!--& 18) Page Links -->
+
+
+
+
+            <!--! 19) Dinamik Məlumatla Çalışma. # Bunu edəndə " & 18) " burda yazdığımız " % for i in "xxxx" % % include 'templates_myapp/partials/_blog.html' % % endfor %" bunların hamısını sildik -->
+
+
+
+
+            <!--& 19) Dinamik Məlumatla Çalışma. -->
+
+          
+            <!--! 37) Kateqoriyaya Görə Blog Filtrləmə. # Bunu edəndə " & 19) " burda yazdığımız hamısını sildik -->
+
+
+
+
+            <!--& 37) Kateqoriyaya Görə Blog Filtrləmə. -->
+
+            {% if blogs|length > 0 %}
+
+                {% for blog in blogs %}
+                    {% if blog.is_active %}
+                       {% include 'templates_myapp/partials/_blog.html' %}
+                    {% endif %}
+                {% endfor %}
+
+            {% else %}
+
+            <div class="alert alert-warning">
+                Bu kateqoriyada blog tapılmadı.
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+<!-- </body> -->
+
+<!-- </html> -->

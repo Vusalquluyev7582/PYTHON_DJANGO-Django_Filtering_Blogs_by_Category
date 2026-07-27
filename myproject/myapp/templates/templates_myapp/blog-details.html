@@ -1,0 +1,89 @@
+
+<!-- & 9) Öncə yaratdığımız ana qovluq olan "myproject" adlı qovluğun içərisində "templates" adlı bir qovluq yaratmalıyıq. -->
+
+{% extends "base.html" %} <!--! 20) Blog Detalının Göstərilməsi. # Bunu edəndə burda " % extends "base.html" % " bunu ən başa aldıq. -->
+
+{% load static %} <!-- 13-də bu əlavə olundu -->
+
+{% block title %} Blog Details {% endblock %}
+
+
+<!--! 17) Bu dəfə hər səhifəyə özəl olsun. Yəni biraz daha dinamik hala gətirək. # Bunu edəndə burda "% block content %} <h1>Blogs Details {{ id }}</h1> {% endblock % " bunu sildik. -->
+
+
+
+
+<!--& 13) Hər bir səhifənin özünə bir "css" faylı əlavə edək. -->
+
+{% block css_files %}
+
+<link rel="stylesheet" href="{% static 'files/css/style.css' %}">
+
+{% endblock %}
+
+
+
+
+<!--& 17) Bu dəfə hər səhifəyə özəl olsun. Yəni biraz daha dinamik hala gətirək. -->
+
+
+<!--! 20) Blog Detalının Göstərilməsi. # Bunu edəndə burda " & 20) " bunu sildik -->
+
+
+
+
+<!--& 20) Blog Detalının Göstərilməsi. -->
+
+
+
+
+<!--! & 24) Qeyd Siyahılama. # Bunu edəndə " & 20) " burda yazdığımız hamısını silirik -->
+
+
+
+
+<!--& 24) Qeyd Siyahılama -->
+
+
+<!--! & 33) İmage Uploads. # Bunu edəndə " & 24) " burda yazdığımız hamısını silirik -->
+
+
+
+
+<!--& 33) İmage Uploads. -->
+
+
+<!--! & 34) Html Editor. # Bunu edəndə " & 33) " burda yazdığımız hamısını silirik -->
+
+
+
+
+<!--& 34) Html Editor. -->
+
+{% block content %}
+
+<div class="container mt-3">
+    <div class="row">
+
+        <div class="col-12">
+
+        <div class="card mb-3">
+            <div class="row">
+                <div class="col-md-3">
+                    <img src="{{ blog.image.url }}" class="img-fluid rounded-start" alt="{{ blog.title }}">
+                </div>
+                <div class="col-md-9">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            {{ blog.title }}
+                        </h5>
+                        <p class="card-text">{{blog.description|safe}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

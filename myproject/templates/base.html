@@ -1,0 +1,205 @@
+<!--& 10) Öncə yaratdığımız ana qovluq olan "myproject" adlı qovluğun içərisində "static" adlı bir qovluq yaratmalıyıq. -->
+
+{% load static %} <!-- 10-da bu əlavə olundu -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- & 9) Öncə yaratdığımız ana qovluq olan "myproject" adlı qovluğun içərisində "templates" adlı bir qovluq yaratmalıyıq. -->
+
+    <title>{% block title %} {%endblock%} | MyProject</title>
+
+
+
+
+    <!--& 10) Öncə yaratdığımız ana qovluq olan "myproject" adlı qovluğun içərisində "static" adlı bir qovluq yaratmalıyıq. -->
+
+    <!-- <link rel="stylesheet" href="{% static 'files/css/style.css' %}"> -->
+
+
+
+
+    <!--& 12) Bu dəfə ana qovluq olan "myproject" adlı qovluğun içərisində yox bu çölündə "static" adlı bir qovluq yaradaq səhifələrin arxa-fon rəngini dəyişək va ana səhifəyə yəni "index.html"a ordan bir şəkil əlavə edək. -->
+
+    <!-- <link rel="stylesheet" href="{% static 'css/style.css' %}"> -->
+
+
+
+
+    <!--& 14) Səhifəmizə "bootstrap" əlavə edək. -->
+
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+
+
+
+
+    <!--& 13) Hər bir səhifənin özünə bir "css" faylı əlavə edək. -->
+
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+    {% block css_files %} {% endblock %}
+
+</head>
+
+<body>
+
+
+
+
+    <!-- & 9) Öncə yaratdığımız ana qovluq olan "myproject" adlı qovluğun içərisində "templates" adlı bir qovluq yaratmalıyıq. -->
+
+    <!-- <ul>
+        <li><a href="">Homepage</a></li>
+        <li><a href="">Blogs</a></li>
+    </ul>  -->
+
+
+    <!--! 15) Bootstrap ile Dizayn verərək səhifəmizi gözəlləşdirək.  # Bunu edəndə burda " & 9) " bunu deaktiv etdik. -->
+
+
+    
+
+    <!--! 17) Bu dəfə hər səhifəyə özəl olsun. Yəni biraz daha dinamik hala gətirək.  # Bunu edəndə burda "% block content % % endblock %" bunu silirik. -->
+
+
+
+
+    <!--& 15) Bootstrap ile Dizayn verərək səhifəmizi gözəlləşdirək. -->
+
+    <!-- <nav class="navbar navbar-dark bg-primary navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="">Blogapp</a>
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="">Blogs</a>
+                </li>
+            </ul>
+        </div>
+    </nav> -->
+
+
+    <!--! 16) Partial Templates ilə işləmək.  # Bunu edəndə burda " & 15) " burda "navbar"ı deaktiv etdik. -->
+
+
+
+
+    <!--& 16) Partial Templates ilə işləmək. -->
+
+    {% include 'partials/_navbar.html' %}
+
+
+
+
+    <!--& 17) Bu dəfə hər səhifəyə özəl olsun. Yəni biraz daha dinamik hala gətirək. -->
+
+    {% block content %} {% endblock %}
+
+
+
+
+    <!-- <div class="container mt-3">
+        <div class="row">
+            <div class="col-3"> -->
+    <!-- <div class="list-group">
+                    <a class="list-group-item list-group-item-action" href="#">Proqramlaşdırma</a>
+                    <a class="list-group-item list-group-item-action" href="#">Veb Proqramlaşdırma</a>
+                    <a class="list-group-item list-group-item-action" href="#">Mobil Proqramlaşdırma</a>
+                </div> -->
+
+    <!--! 16) Partial Templates ilə işləmək.  # Bunu edəndə burda " & 15) " burda "list-group"u deaktiv etdik. -->
+
+
+    <!--& 16) Partial Templates ilə işləmək. -->
+
+   
+
+    <!--! 17) Bu dəfə hər səhifəyə özəl olsun. Yəni biraz daha dinamik hala gətirək.  # Bunu edəndə burda "% include 'partials/_categories.html' % ". bunu silirik. -->
+
+
+    <!-- </div>
+            <div class="col-9"> -->
+    <!-- <div class="card mb-3">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <img src="{% static 'images/all.jpeg' %}" alt="all_web_programer" class="img-fluid">
+                        </div>
+                        <div class="col-md-9">
+                            <div class="card-body">
+                                <h5 class="card-title">Tam Veb Proqramlaşdırma Kursu</h5>
+                                <p class="card-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsam, saepe.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card mb-3">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <img src="{% static 'images/python.jpeg' %}" alt="python" class="img-fluid">
+                        </div>
+                        <div class="col-md-9">
+                            <div class="card-body">
+                                <h5 class="card-title">Python</h5>
+                                <p class="card-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsam, saepe.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card mb-3">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <img src="{% static 'images/javascript.jpeg' %}" alt="javascript" class="img-fluid">
+                        </div>
+                        <div class="col-md-9">
+                            <div class="card-body">
+                                <h5 class="card-title">JavaScript</h5>
+                                <p class="card-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsam, saepe.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card mb-3">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <img src="{% static 'images/react.jpeg' %}" alt="react" class="img-fluid">
+                        </div>
+                        <div class="col-md-9">
+                            <div class="card-body">
+                                <h5 class="card-title">React</h5>
+                                <p class="card-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsam, saepe.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+
+    <!--! 16) Partial Templates ilə işləmək.  # Bunu edəndə burda " & 15) " burda "card mb-3"lərin hamısın deaktiv etdik. -->
+
+
+
+    
+    <!--& 16) Partial Templates ilə işləmək. -->
+
+
+
+
+    <!--! 17) Bu dəfə hər səhifəyə özəl olsun. Yəni biraz daha dinamik hala gətirək.  # Bunu edəndə burda "class"ı "container" olana aid hərşeyi deaktiv etdik. Yəni " <div class="container"> "in içində olan hərşeyi deaktiv etdik və "% include 'templates_myapp/partials/_blog.html' %" olan 4 dənə elemti sildik. -->
+
+
+
+
+    <!--& 14) Səhifəmizə "bootstrap" əlavə edək. -->
+
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+
+    <script src="{% static 'js/base/js' %}"></script>
+
+    {% block js_files %} {% endblock %}
+
+</body>
+
+</html>

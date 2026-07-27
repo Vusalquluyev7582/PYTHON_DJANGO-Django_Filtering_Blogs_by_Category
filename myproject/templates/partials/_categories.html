@@ -1,0 +1,23 @@
+
+<!--& 16) Partial Templates ilə işləmək. -->
+
+<!-- <div class="list-group">
+    <a class="list-group-item list-group-item-action" href="#">Proqramlaşdırma</a>
+    <a class="list-group-item list-group-item-action" href="#">Veb Proqramlaşdırma</a>
+    <a class="list-group-item list-group-item-action" href="#">Mobil Proqramlaşdırma</a>
+</div> -->
+
+
+<!--! 35) Dinamik Kateqoriya Menyusu.  # Bunu edəndə burda " & 16) " bunu deaktiv etdik. -->
+
+
+
+
+<!--& 35) Dinamik Kateqoriya Menyusu. -->
+
+<div class="list-group">
+    {% for category in categories %}
+    <a class="list-group-item list-group-item-action" href="{% url 'blogs_by_category' category.slug %}">{{category.name|title}}
+    </a>
+    {% endfor %}
+</div>

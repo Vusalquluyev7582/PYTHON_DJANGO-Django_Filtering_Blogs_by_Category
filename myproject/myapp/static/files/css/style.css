@@ -1,0 +1,16 @@
+/*& 12) Bu dəfə ana qovluq olan "myproject" adlı qovluğun içərisində yox bu çölündə "static" adlı bir qovluq yaradaq səhifələrin arxa-fon rəngini dəyişək va ana səhifəyə yəni "index.html"a ordan bir şəkil əlavə edək. */
+
+body {
+    background-color: blue;
+}
+
+
+
+
+/*& 13) Hər bir səhifənin özünə bir "css" faylı əlavə edək. */
+
+h1 {
+    color: white;
+    font-size: 40px;
+    border-bottom: 1px solid red;
+}

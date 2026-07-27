@@ -1,0 +1,135 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+<!--& 7) Öncə yaratdığımız ana qovluq olan "myproject" adlı qovluğun içərisində "myapp" adlı qovluğun içərisində "templates" adlı bir qovluq yaratmalıyıq. -->
+
+<!-- <h1>HomePage</h1> -->
+
+<!--? 1) " <h1>HomePage</h1> " - Burda neylədik? "index.html" adlı faylın içərisində şablonu doldurduqdan sonra yuxarıdakı kodu yazdıq. Bu kod, HTML-də başlıq səviyyəsi 1 olan bir elementdir və içərisində "HomePage" yazısı var. Bu, veb səhifənin başlığını göstərmək üçün istifadə olunur. -->
+
+
+
+
+<!-- & 9) Öncə yaratdığımız ana qovluq olan "myproject" adlı qovluğun içərisində "templates" adlı bir qovluq yaratmalıyıq. -->
+
+{% extends "base.html" %}
+
+
+
+
+<!--& 11) Ana səhifəmizə "index.html"a şəkil əlavə edək. -->
+
+{% load static %} <!-- 11-də bu əlavə olundu -->
+
+{% block title %} Homepage {% endblock %}
+
+
+
+<!-- <h1>Homepage</h1> -->
+
+<!--! 17) Bu dəfə hər səhifəyə özəl olsun. Yəni biraz daha dinamik hala gətirək. # Bunu edəndə burda "h1 " burda deaktiv etdik və "% block content %" bunu sildik -->
+
+
+<!-- <img src="{% static 'files/images/python_django.jpg' %}" alt="Python Django" width="500" height="300"> -->
+<!-- 11-də bu əlavə olundu -->
+
+
+
+
+<!--& 12) Bu dəfə ana qovluq olan "myproject" adlı qovluğun içərisində yox bu çölündə "static" adlı bir qovluq yaradaq səhifələrin arxa-fon rəngini dəyişək va ana səhifəyə yəni "index.html"a ordan bir şəkil əlavə edək. -->
+
+<!-- <img src="{% static 'images/python_django2.jpg' %}" alt="Python Django" width="500" height="300"> -->
+<!-- 12-də bu əlavə olundu -->
+
+
+<!--! 15) Bootstrap ile Dizayn verərək səhifəmizi gözəlləşdirək.  # Bunu edəndə burda " & 13) " bunu deaktiv etdik. -->
+
+
+
+
+<!--! 17) Bu dəfə hər səhifəyə özəl olsun. Yəni biraz daha dinamik hala gətirək. # Bunu edəndə burda "% endblock %" bunu sildik -->
+
+
+
+
+<!--& 13) Hər bir səhifənin özünə bir "css" faylı əlavə edək. -->
+
+<!-- {% block css_files %} 
+
+<link rel="stylesheet" href="{% static 'files/css/home.css' %}"> 
+
+{% endblock %} -->
+
+
+<!--! 15) Bootstrap ile Dizayn verərək səhifəmizi gözəlləşdirək.  # Bunu edəndə burda " & 13) " bunu deaktiv etdik. -->
+
+
+
+
+<!--& 17) Bu dəfə hər səhifəyə özəl olsun. Yəni biraz daha dinamik hala gətirək. -->
+
+{% block content %}
+
+<div class="container mt-3">
+    <div class="row">
+        <div class="col-3">
+
+            {% include 'partials/_categories.html' %}
+
+        </div>
+
+        <div class="col-9">
+            <h1>Homepage</h1>
+            <hr>
+
+
+            <!--! 18) Page Links # Bunu edəndə " & 17) " burda yazdığımız "% include 'templates_myapp/partials/_blog.html' %" bunların hamısını deaktiv etdik -->
+
+
+
+
+            <!--& 18) Page Links -->
+
+
+
+
+            <!--! 19) Dinamik Məlumatla Çalışma. # Bunu edəndə " & 18) " burda yazdığımız " % for i in "xxxx" % % include 'templates_myapp/partials/_blog.html' % % endfor %" bunların hamısını sildik -->
+
+
+
+
+            <!--& 19) Dinamik Məlumatla Çalışma. -->
+
+            {% for blog in blogs %}
+              {% if blog.is_home and blog.is_active %}
+                  {% include 'templates_myapp/partials/_blog.html' %}
+              {% endif %}   
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+
+
+
+<!--& 14) Səhifəmizə "bootstrap" əlavə edək. -->
+
+{% block js_files %}
+
+<script src="{% static 'files/js/home.js' %}"></script>
+
+{% endblock %}
+
+<!-- </body> -->
+
+<!-- </html> -->
